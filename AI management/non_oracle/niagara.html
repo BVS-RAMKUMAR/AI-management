@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Niagara</title>
+ 
+  <script src="https://cdn.tailwindcss.com"></script>
+ 
+  <style>
+    body {
+      background-color: #fbfdff;
+      background-image:
+        linear-gradient(
+          rgba(255,255,255,0.82),
+          rgba(255,255,255,0.82)
+        ),
+        url('https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1600&q=80');
+ 
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+  </style>
+</head>
+ 
+<body class="p-8 font-sans">
+ 
+  <div class="max-w-6xl mx-auto space-y-8">
+ 
+    <!-- BACK -->
+    <a href="../index.html" class="text-sky-700 font-medium hover:underline">
+      ← Back
+    </a>
+ 
+    <!-- HEADER -->
+    <header class="space-y-3">
+ 
+      <p
+        class="text-sm uppercase tracking-[0.25em] text-slate-500"
+        id="headerLabel">
+      </p>
+ 
+      <h1
+        id="clientName"
+        class="text-4xl font-bold text-slate-900">
+      </h1>
+ 
+      <p
+        id="headerDescription"
+        class="max-w-3xl text-sm leading-7 text-slate-600">
+      </p>
+ 
+    </header>
+ 
+    <!-- TOP CARDS -->
+    <section class="grid gap-4 sm:grid-cols-3">
+ 
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <p class="text-xs uppercase tracking-[0.2em] text-slate-500">
+          Owner
+        </p>
+ 
+        <p
+          id="ownerName"
+          class="mt-3 text-2xl font-semibold text-slate-900">
+        </p>
+      </div>
+ 
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <p class="text-xs uppercase tracking-[0.2em] text-slate-500">
+          Project Type
+        </p>
+ 
+        <p
+          id="projectType"
+          class="mt-3 text-2xl font-semibold text-slate-900">
+        </p>
+      </div>
+ 
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <p class="text-xs uppercase tracking-[0.2em] text-slate-500">
+          Delivery
+        </p>
+ 
+        <p
+          id="deliveryStatus"
+          class="mt-3 text-2xl font-semibold text-amber-700">
+        </p>
+      </div>
+ 
+    </section>
+ 
+    <!-- OVERVIEW -->
+    <section class="grid gap-4 xl:grid-cols-2">
+ 
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+ 
+        <h2 class="text-lg font-semibold text-slate-900">
+          Project Overview
+        </h2>
+ 
+        <p
+          id="projectOverview"
+          class="mt-4 text-sm leading-7 text-slate-600">
+        </p>
+ 
+      </div>
+ 
+      <!-- KEY DETAILS -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+ 
+        <h2 class="text-lg font-semibold text-slate-900">
+          Key Details
+        </h2>
+ 
+        <div class="mt-5 space-y-4 text-sm">
+ 
+          <div class="grid grid-cols-3 gap-4">
+            <span class="text-xs uppercase tracking-[0.18em] text-slate-500">
+              Client
+            </span>
+ 
+            <span
+              id="detailClient"
+              class="col-span-2 font-semibold text-slate-900">
+            </span>
+          </div>
+ 
+          <div class="grid grid-cols-3 gap-4">
+            <span class="text-xs uppercase tracking-[0.18em] text-slate-500">
+              Project
+            </span>
+ 
+            <span
+              id="detailProject"
+              class="col-span-2 font-semibold text-slate-900">
+            </span>
+          </div>
+ 
+          <div class="grid grid-cols-3 gap-4">
+            <span class="text-xs uppercase tracking-[0.18em] text-slate-500">
+              Scope
+            </span>
+ 
+            <span
+              id="detailScope"
+              class="col-span-2 font-semibold text-slate-900">
+            </span>
+          </div>
+ 
+          <div class="grid grid-cols-3 gap-4">
+            <span class="text-xs uppercase tracking-[0.18em] text-slate-500">
+              Status
+            </span>
+ 
+            <span
+              id="detailStatus"
+              class="col-span-2 font-semibold text-emerald-700">
+            </span>
+          </div>
+ 
+          <div class="grid grid-cols-3 gap-4">
+            <span class="text-xs uppercase tracking-[0.18em] text-slate-500">
+              Next Step
+            </span>
+ 
+            <span
+              id="detailNextStep"
+              class="col-span-2 font-semibold text-slate-900">
+            </span>
+          </div>
+ 
+        </div>
+ 
+      </div>
+ 
+    </section>
+ 
+    <!-- COMPONENTS -->
+    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+ 
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+ 
+        <div>
+ 
+          <h2 class="text-lg font-semibold text-slate-900">
+            Project Components
+          </h2>
+ 
+          <p
+            id="componentDescription"
+            class="mt-2 text-sm text-slate-600">
+          </p>
+ 
+        </div>
+ 
+        <span
+          id="techBadge"
+          class="inline-flex rounded-full bg-slate-100 px-4 py-1 text-xs font-semibold text-slate-700">
+        </span>
+ 
+      </div>
+ 
+      <div class="mt-5 grid gap-3 sm:grid-cols-2">
+ 
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+          <p class="text-xs uppercase tracking-[0.18em] text-slate-500">
+            Project
+          </p>
+ 
+          <p
+            id="componentProject"
+            class="mt-2 text-sm font-semibold text-slate-900">
+          </p>
+        </div>
+ 
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+          <p class="text-xs uppercase tracking-[0.18em] text-slate-500">
+            Project Details
+          </p>
+ 
+          <p
+            id="componentDetails"
+            class="mt-2 text-sm font-semibold text-slate-900">
+          </p>
+        </div>
+ 
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+          <p class="text-xs uppercase tracking-[0.18em] text-slate-500">
+            Comments
+          </p>
+ 
+          <p
+            id="componentComments"
+            class="mt-2 text-sm font-semibold text-slate-900">
+          </p>
+        </div>
+ 
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+          <p class="text-xs uppercase tracking-[0.18em] text-slate-500">
+            Resources
+          </p>
+ 
+          <p
+            id="componentResources"
+            class="mt-2 text-sm font-semibold text-slate-900">
+          </p>
+        </div>
+ 
+      </div>
+ 
+    </section>
+ 
+    <!-- FOOTER SECTION -->
+    <section class="grid gap-4 lg:grid-cols-2">
+ 
+      <!-- HEALTH -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+ 
+        <h3 class="text-base font-semibold text-slate-900">
+          Health & Focus
+        </h3>
+ 
+        <div class="mt-4 space-y-3 text-sm text-slate-600">
+ 
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+ 
+            <p class="font-semibold text-slate-900">
+              Delivery Focus
+            </p>
+ 
+            <p
+              id="deliveryFocus"
+              class="mt-2">
+            </p>
+ 
+          </div>
+ 
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+ 
+            <p class="font-semibold text-slate-900">
+              Stakeholder
+            </p>
+ 
+            <p
+              id="stakeholderInfo"
+              class="mt-2">
+            </p>
+ 
+          </div>
+ 
+        </div>
+ 
+      </div>
+ 
+      <!-- NEXT STEPS -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+ 
+        <h3 class="text-base font-semibold text-slate-900">
+          Next Steps
+        </h3>
+ 
+        <p
+          id="nextStepsDescription"
+          class="mt-4 text-sm leading-7 text-slate-600">
+        </p>
+ 
+        <div class="mt-5 space-y-3">
+ 
+          <div class="rounded-2xl bg-slate-50 p-4">
+ 
+            <p class="text-xs uppercase tracking-[0.18em] text-slate-500">
+              Primary Contact
+            </p>
+ 
+            <p
+              id="primaryContact"
+              class="mt-2 text-sm font-semibold text-slate-900">
+            </p>
+ 
+          </div>
+ 
+          <div class="rounded-2xl bg-slate-50 p-4">
+ 
+            <p class="text-xs uppercase tracking-[0.18em] text-slate-500">
+              Assigned Action
+            </p>
+ 
+            <p
+              id="assignedAction"
+              class="mt-2 text-sm font-semibold text-slate-900">
+            </p>
+ 
+          </div>
+ 
+        </div>
+ 
+      </div>
+ 
+    </section>
+ 
+  </div>
+ 
+  <!-- DATA -->
+  <script>
+ 
+    const projectData = {
+ 
+      headerLabel: "Client",
+ 
+      clientName: "Niagara",
+ 
+      ownerName: "Anurag",
+ 
+      projectType: "AI Implementation",
+ 
+      deliveryStatus: "Time & Material In Progress",
+ 
+      headerDescription:
+        "Voice bot agent for support workflow automation built with Oracle AI Studio. This page captures project ownership, status, delivery focus, and next steps for the Niagara engagement.",
+ 
+      projectOverview:
+        "Voice Agent Niagara is a customer voice bot agent designed to automate support workflows using a voice-based interface. The solution leverages Oracle AI Studio for natural language understanding, workflow orchestration, and improved support efficiency.",
+ 
+      detailClient: "Niagara",
+ 
+      detailProject: "Voice Agent",
+ 
+      detailScope: "Oracle AI Studio voice bot automation",
+ 
+      detailStatus: "In Progress",
+ 
+      detailNextStep: "Talk to Anurag on next steps",
+ 
+      componentDescription:
+        "Essential project information and stakeholder assignments for Niagara.",
+ 
+      techBadge: "Oracle AI Studio",
+ 
+      componentProject: "Voice Agent Niagara",
+ 
+      componentDetails:
+        "Voice Bot Niagara – Customer voice bot for automation of support workflows using a voice-based interface.",
+ 
+      componentComments:
+        "Talk to Anurag on next steps",
+ 
+      componentResources:
+        "Nikhita Ayala",
+ 
+      deliveryFocus:
+        "Align with stakeholders and finalize the next planning session.",
+ 
+      stakeholderInfo:
+        "Anurag — confirm project direction and identify target workflows for automation.",
+ 
+      nextStepsDescription:
+        "Coordinate with the Niagara leadership team to confirm the initial scope, review the voice agent architecture, and schedule the next planning session.",
+ 
+      primaryContact:
+        "Ravi Karra",
+ 
+      assignedAction:
+        "Talk to Anurag on next steps"
+ 
+    };
+ 
+    // AUTO BINDING
+ 
+    Object.keys(projectData).forEach((key) => {
+ 
+      const element = document.getElementById(key);
+ 
+      if (element) {
+        element.textContent = projectData[key];
+      }
+ 
+    });
+ 
+  </script>
+ 
+</body>
+</html>
+ 
+ 

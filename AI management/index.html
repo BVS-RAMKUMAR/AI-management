@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#171c1f",
+                        "secondary-container": "#d0e1fb",
+                        "inverse-primary": "#b4c5ff",
+                        "outline-variant": "#c3c6d7",
+                        "outline": "#737686",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "tertiary-fixed-dim": "#6bd8cb",
+                        "surface-container-lowest": "#fbfdff",
+                        "inverse-on-surface": "#edf1f5",
+                        "secondary-fixed": "#d3e4fe",
+                        "tertiary": "#006058",
+                        "on-tertiary-container": "#b3fff3",
+                        "surface-variant": "#dfe3e7",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "surface-container-low": "#f0f4f8",
+                        "on-surface-variant": "#434655",
+                        "on-background": "#171c1f",
+                        "on-secondary-fixed": "#0b1c30",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container-highest": "#dfe3e7",
+                        "on-secondary-container": "#54647a",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "primary": "#004ac6",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "tertiary-fixed": "#89f5e7",
+                        "surface": "#f6fafe",
+                        "surface-tint": "#0053db",
+                        "surface-container": "#eaeef2",
+                        "inverse-surface": "#2c3134",
+                        "surface-dim": "#d6dade",
+                        "surface-bright": "#f6fafe",
+                        "on-error-container": "#93000a",
+                        "secondary": "#505f76",
+                        "on-primary-container": "#eeefff",
+                        "surface-container-high": "#e4e9ed",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#00201d",
+                        "primary-container": "#2563eb",
+                        "tertiary-container": "#007b71",
+                        "on-primary-fixed": "#00174b",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "background": "#f6fafe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sidebar_width": "260px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "container_max_width": "1440px",
+                        "margin_mobile": "16px",
+                        "margin_desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "data-mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "data-mono": ["13px", {"lineHeight": "1.4", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fbfdff;
+            color: #171c1f;
+            background-image: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)), url('https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1600&q=80&sat=-20&blur=50');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c3c6d7; border-radius: 10px; }
+        .sidebar-bg {
+            background-image: linear-gradient(rgba(251,253,255,0.72), rgba(251,253,255,0.72)), url('https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1600&q=80&sat=-20&blur=50');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-color: rgba(251,253,255,0.86);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+        .page-entrance {
+            animation: fadeInUp 0.6s ease both;
+        }
+        .avatar-float {
+            animation: floatAvatar 4s ease-in-out infinite;
+        }
+        /* Card hover & animation styles */
+        .card-hover { transition: transform .45s cubic-bezier(.2,.9,.2,1), box-shadow .45s; transform-origin: center; }
+        .card-hover:hover { transform: translateY(-10px) scale(1.03); box-shadow: 0 18px 40px rgba(2,6,23,0.16), 0 6px 18px rgba(2,6,23,0.06); }
+        .card-glow { position: relative; overflow: hidden; }
+        .card-glow::after { content: ''; position: absolute; inset: -40% -40% auto -40%; background: radial-gradient(600px 120px at 10% 10%, rgba(0,122,255,0.12), transparent 12%), radial-gradient(600px 120px at 90% 90%, rgba(0,200,150,0.06), transparent 12%); opacity: .9; transform: translateY(12px); transition: transform .6s ease, opacity .6s; }
+        .card-hover:hover.card-glow::after { transform: translateY(0); opacity: 1; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes floatAvatar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-hidden">
+<!-- SideNavBar -->
+<aside class="w-[260px] h-screen fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant flex flex-col h-full py-6 px-4 z-20 sidebar-bg">
+<div class="mb-8 px-4">
+<h1 class="text-headline-md font-headline-md font-bold text-primary">Executive AI</h1>
+</div>
+<nav class="flex-grow space-y-1">
+<!-- Active Tab: Dashboard -->
+<a id="nav-dashboard" class="flex items-center gap-3 px-4 py-3 text-primary bg-secondary-container rounded-full scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a id="nav-oracle-ai" class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-label-md text-label-md">Oracle AI</span>
+</a>
+<a id="nav-non-oracle" class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-label-md text-label-md">Non-Oracle</span>
+</a>
+<a id="nav-internal-pocs" class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+<span class="font-label-md text-label-md">Internal Delivery Efficiency</span>
+</a>
+<a id="nav-resources" class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-md text-label-md">Resources</span>
+</a>
+<a id="nav-uploads" class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="cloud_upload">cloud_upload</span>
+<span class="font-label-md text-label-md">Upload Files
+    
+</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-6 px-4 space-y-4">
+<div class="flex items-center gap-3 text-on-surface-variant hover:text-on-surface cursor-pointer">
+<span class="material-symbols-outlined" data-icon="dark_mode">dark_mode</span>
+<span class="font-label-md text-label-md">Dark Mode</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant hover:text-on-surface cursor-pointer">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</div>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="h-16 fixed top-0 right-0 left-[260px] z-10 bg-surface-bright/80 backdrop-blur-md border-b border-outline-variant flex justify-between items-center px-gutter">
+<div class="flex items-center gap-4 flex-grow max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-full py-1.5 pl-10 pr-4 text-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20" placeholder="Search projects, clients..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<span class="font-headline-lg text-body-lg font-semibold text-on-surface">Executive AI Dashboard</span>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant">
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface leading-none">Nikitha Reddy Avala</p>
+<p class="font-label-md text-[10px] text-on-surface-variant">Manager &amp; AI Lead</p>
+</div>
+<img alt="Nikitha Reddy Avala profile image" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a confident South Asian female executive in her mid-30s. She is wearing a modern tailored navy blazer and has a subtle, intelligent smile. The background is a soft-focus corporate office environment with clean lines and warm lighting, reflecting an atmosphere of leadership and technological expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBROrXGVmM8lZ6XwSql6dBdHLtertWkekp11Gegppu0eIeB_Dqo5fzgPXt28bYHzYLgwGGxv3wPMks46rkLcjsXYYUnG2reC1kVeQHJuXfv48nLJJAUeaSDacrjxCFc-AgC8Eduq9zSWHYtmzY3wLtC54tqB9pwZy4pmOqUuE_LschagMQ287au801VGOTk_TMK1c5hLdoesNwNhMXCf7fD9UNlGR1tXx1L5hfi_UPcH_dyp67lGvPYKhoTL6DdBr95TZ9WOLIg9Bk"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="ml-[260px] mt-16 p-gutter h-[calc(100vh-64px)] overflow-y-auto custom-scrollbar page-entrance">
+<!-- Header Section -->
+<header class="mb-8">
+<div class="flex items-baseline gap-2">
+<h2 class="text-display-lg font-display-lg text-on-surface">Dashboard Overview</h2>
+<span class="text-on-surface-variant font-label-md"></span>
+</div>
+<p class="text-body-lg font-body-lg text-on-surface-variant">Welcome back, Here is the workforce overview and key metrics.</p>
+</header>
+<!-- Employee KPI Cards -->
+<div class="mt-8 grid grid-cols-12 gap-6">
+<div class="col-span-12 md:col-span-3 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+<p class="text-label-md font-label-md text-on-surface-variant mb-2">TOTAL EMPLOYEES</p>
+<div class="flex items-end justify-between">
+<h3 class="text-headline-md font-headline-md text-primary">10</h3>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+<div class="col-span-12 md:col-span-3 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+<p class="text-label-md font-label-md text-on-surface-variant mb-2">ACTIVE ASSIGNMENTS</p>
+<div class="flex items-end justify-between">
+<h3 class="text-headline-md font-headline-md text-on-surface">15</h3>
+<span class="text-secondary font-data-mono">67%</span>
+</div>
+</div>
+<div class="col-span-12 md:col-span-3 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+<p class="text-label-md font-label-md text-on-surface-variant mb-2">closed projects</p>
+<div class="flex items-end justify-between">
+<h3 class="text-headline-md font-headline-md text-on-surface">5</h3>
+<span class="text-on-tertiary-fixed-variant bg-tertiary-fixed px-2 py-1 rounded text-[10px] font-bold">33%</span>
+</div>
+</div>
+<div class="col-span-12 md:col-span-3 bg-primary text-on-primary p-6 rounded-xl shadow-lg">
+<p class="text-label-md font-label-md opacity-80 mb-2">AVG UTILIZATION</p>
+<div class="flex items-end justify-between">
+<h3 class="text-headline-md font-headline-md">85.4%</h3>
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+</div>
+</div>
+</div>
+
+<!-- Additional Employee Metrics -->
+<div class="mt-8 grid grid-cols-12 gap-6">
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+<p class="text-label-md font-label-md text-on-surface-variant mb-3">SKILLS DISTRIBUTION</p>
+<div class="space-y-2">
+<div class="flex justify-between text-body-sm">
+<span>PowerBI</span>
+<span class="font-bold">3</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span>Oracle AI</span>
+<span class="font-bold">5</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span>Python</span>
+<span class="font-bold">3</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span>Project Managers</span>
+<span class="font-bold">1</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span>Support Staff</span>
+<span class="font-bold">3</span>
+</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+<p class="text-label-md font-label-md text-on-surface-variant mb-3">SENIORITY LEVELS</p>
+<div class="space-y-2">
+<div class="flex justify-between text-body-sm">
+<span>Directors / Leads</span>
+<span class="font-bold">2</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span>Senior Managers</span>
+<span class="font-bold">1</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span>Managers</span>
+<span class="font-bold">1</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span>Senior Specialists</span>
+<span class="font-bold">2</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span>Specialists</span>
+<span class="font-bold">3</span>
+</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+<p class="text-label-md font-label-md text-on-surface-variant mb-3">LOCATION BREAKDOWN</p>
+<div class="space-y-2">
+<div class="flex justify-between text-body-sm">
+<span>India (Hyderabad)</span>
+<span class="font-bold">15</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span>India (Chennai)</span>
+<span class="font-bold">1</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span>US (Remote)</span>
+<span class="font-bold">1</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span>UK (Remote)</span>
+<span class="font-bold">1</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span>Other</span>
+<span class="font-bold">7</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+    (function(){
+        const main = document.querySelector('main');
+        const originalMainHTML = main.innerHTML;
+        const uploadedFiles = [];
+
+        function renderUploadList(){
+            const list = document.getElementById('uploads-list');
+            if(!list) return;
+            if(uploadedFiles.length === 0){
+                list.innerHTML = '<p class="text-body-sm text-on-surface-variant">No files uploaded yet.</p>';
+                return;
+            }
+            list.innerHTML = uploadedFiles.map(file => `
+                <div class="rounded-2xl border border-outline-variant bg-surface p-4">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <p class="font-semibold text-on-surface">${file.name}</p>
+                            <p class="text-body-sm text-on-surface-variant">${(file.size/1024).toFixed(1)} KB</p>
+                        </div>
+                        <span class="text-on-surface-variant text-[12px]">${file.type || 'File'}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function attachUploadHandlers(){
+            const uploadAddBtn = document.getElementById('upload-add-btn');
+            const uploadInput = document.getElementById('upload-file-input');
+            if(uploadAddBtn && uploadInput){
+                uploadAddBtn.addEventListener('click', function(e){
+                    e.preventDefault();
+                    uploadInput.click();
+                });
+                uploadInput.addEventListener('change', function(e){
+                    const files = Array.from(e.target.files || []);
+                    if(files.length){
+                        uploadedFiles.push(...files);
+                        renderUploadList();
+                    }
+                    e.target.value = '';
+                });
+            }
+        }
+
+        const internalPOCTableHTML = `
+            <div class="mb-6 page-entrance">
+                <div class="mb-4">
+                    <h2 class="text-display-lg font-display-lg">Internal Delivery Efficiency</h2>
+                    <p class="text-body-sm text-on-surface-variant">Tools and dashboards to improve delivery efficiency. Click a card to drill into details.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <a href="internal/powerbi.html" class="card-hover card-glow group block rounded-xl p-6 bg-surface-container-lowest border border-outline-variant h-full">
+                        <div class="flex flex-col h-full justify-between">
+                            <div>
+                                <h4 class="text-body-lg font-semibold text-on-surface leading-tight">CES Learning Platform</h4>
+                                <p class="text-body-sm text-on-surface-variant leading-relaxed mt-3">Learning resources, training modules and enablement tools for delivery teams.</p>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="internal/resource-utilization.html" class="card-hover card-glow group block rounded-xl p-6 bg-surface-container-lowest border border-outline-variant h-full">
+                        <div class="flex flex-col h-full justify-between">
+                            <div>
+                                <h4 class="text-body-lg font-semibold text-on-surface leading-tight">Resource Utilization Tracker</h4>
+                                <p class="text-body-sm text-on-surface-variant leading-relaxed mt-3">Live utilization, bench and forecasting visualizations.</p>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="internal/pm-dashboard.html" class="card-hover card-glow group block rounded-xl p-6 bg-surface-container-lowest border border-outline-variant h-full">
+                        <div class="flex flex-col h-full justify-between">
+                            <div>
+                                <h4 class="text-body-lg font-semibold text-on-surface leading-tight">PM Dashboard</h4>
+                                <p class="text-body-sm text-on-surface-variant leading-relaxed mt-3">Project health, risks, milestones and delivery KPIs.</p>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="internal/itsm.html" class="card-hover card-glow group block rounded-xl p-6 bg-surface-container-lowest border border-outline-variant h-full">
+                        <div class="flex flex-col h-full justify-between">
+                            <div>
+                                <h4 class="text-body-lg font-semibold text-on-surface leading-tight">ITSM</h4>
+                                <p class="text-body-sm text-on-surface-variant leading-relaxed mt-3">Agentic ITSM integrations and incident automation.</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        `;
+
+        const oracleAITableHTML = `
+            <div class="mb-6 page-entrance">
+                <div class="mb-4">
+                    <h2 class="text-display-lg font-display-lg">Oracle AI</h2>
+                    <p class="text-body-sm text-on-surface-variant">A consolidated IPR offering. Click to drill into pages .</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div id="badger-ipr-card" class="card-hover card-glow group block rounded-xl p-6 bg-surface-container-lowest border border-outline-variant cursor-pointer h-full">
+                        <div class="flex flex-col h-full justify-between">
+                            <div>
+                                <h4 class="text-body-lg font-semibold text-on-surface leading-tight">Badger IPR Agents</h4>
+                                <p class="text-body-sm text-on-surface-variant leading-relaxed mt-3">15 agents • Click to view current status and KPIs</p>
+                            </div>
+                            <div class="mt-4 text-body-sm text-on-surface-variant">Includes SCM, Inventory, Finance, HCM, CX and more.</div>
+                        </div>
+                    </div>
+                    <div id="oracle-redesign-card" class="card-hover card-glow group block rounded-xl p-6 bg-surface-container-lowest border border-outline-variant cursor-pointer h-full">
+                        <div class="flex flex-col h-full justify-between">
+                            <div>
+                                <h4 class="text-body-lg font-semibold text-on-surface leading-tight">Oracle AI Redesigning Tech Objects</h4>
+                                <p class="text-body-sm text-on-surface-variant leading-relaxed mt-3">Click to review target object components and integrations.</p>
+                            </div>
+                            <div class="mt-4 text-body-sm text-on-surface-variant">Cursor AI/LUMI, Badger Fleetio OIC integrations, SOA - OIC.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const badgerDetailHTML = `
+            <div class="mb-6 page-entrance">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-display-lg font-display-lg">Badger IPR Agents — Overview</h2>
+                        <p class="text-body-sm text-on-surface-variant">15 agents across supply chain, finance, HR and CX. Below are delivery KPIs and operational visualizations.</p>
+                    </div>
+                    <button id="badger-back-btn" class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest">Back to Oracle</button>
+                </div>
+
+                <div class="grid grid-cols-12 gap-6 mb-6">
+                    <div class="col-span-12 md:col-span-3 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+                        <p class="text-label-md font-label-md text-on-surface-variant mb-2">ACTIVE AGENTS</p>
+                        <h3 class="text-headline-md font-headline-md text-primary">15</h3>
+                    </div>
+                    <div class="col-span-12 md:col-span-3 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+                        <p class="text-label-md font-label-md text-on-surface-variant mb-2">TOTAL EMPLOYEES</p>
+                        <h3 class="text-headline-md font-headline-md">15</h3>
+                    </div>
+                    <div class="col-span-12 md:col-span-3 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+                        <p class="text-label-md font-label-md text-on-surface-variant mb-2">AVG TIME / PROJECT</p>
+                        <h3 class="text-headline-md font-headline-md">42 hrs</h3>
+                    </div>
+                    <div class="col-span-12 md:col-span-3 bg-primary text-on-primary p-6 rounded-xl shadow-lg">
+                        <p class="text-label-md font-label-md opacity-80 mb-2">OVERALL PROGRESS</p>
+                        <h3 class="text-headline-md font-headline-md">78%</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-6">
+                    <div class="col-span-12 lg:col-span-7 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+                        <h4 class="font-semibold mb-3">Badger IPR Agents Data</h4>
+                        <p class="text-body-sm text-on-surface-variant mb-4">Open the tracker workbook for the latest Oracle AI agent metrics and operational details.</p>
+                        <a href="https://ceslimited01-my.sharepoint.com/:x:/g/personal/venkatasairam_bommidi_cesltd_com/IQD4_wjTgA95RLRc3PcGmtrbAaHc-RiYBwwdfbgL7D5BOlQ?e=4l2Wg4" target="_blank" rel="noreferrer noopener" class="inline-flex items-center justify-between w-full rounded-xl border border-outline-variant bg-primary/5 px-5 py-4 text-on-surface hover:bg-primary/10 transition">
+                            <span class="font-semibold">Open Badger IPR Agents Data</span>
+                            <span class="material-symbols-outlined" data-icon="open_in_new">open_in_new</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mt-6">
+                    <h4 class="font-semibold mb-3">Agent Status Snapshot</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                        <div class="p-4 rounded-lg bg-surface-container-lowest border border-outline-variant">SCM<br><span class="font-bold">Active</span></div>
+                        <div class="p-4 rounded-lg bg-surface-container-lowest border border-outline-variant">Inventory<br><span class="font-bold">In Progress</span></div>
+                        <div class="p-4 rounded-lg bg-surface-container-lowest border border-outline-variant">Finance<br><span class="font-bold">Active</span></div>
+                        <div class="p-4 rounded-lg bg-surface-container-lowest border border-outline-variant">HCM<br><span class="font-bold">Blocked</span></div>
+                        <div class="p-4 rounded-lg bg-surface-container-lowest border border-outline-variant">CX<br><span class="font-bold">In Progress</span></div>
+                    </div>
+                </div>
+            </div>
+        `;
+        const oracleRedesignDetailHTML = `
+            <div class="mb-6 page-entrance">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-display-lg font-display-lg">Oracle AI Redesigning Tech Objects</h2>
+                        <p class="text-body-sm text-on-surface-variant">Review the high-value tech objects and integrations targeted in this Oracle AI redesign effort.</p>
+                    </div>
+                    <button id="oracle-redesign-back-btn" class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest">Back to Oracle</button>
+                </div>
+
+                <div class="grid grid-cols-1 gap-6">
+                    <div class="p-6 rounded-xl bg-surface-container-lowest border border-outline-variant">
+                        <h4 class="font-semibold mb-3">Target Objects</h4>
+                        <ul class="list-disc list-inside space-y-3 text-body-md text-on-surface-variant">
+                            <li>SOA To OIC</li>
+                            <li>EBS To FUSION</li>
+                            <li>OIC PACKAGE ANALYSIS To BLUEPRINT CREATION</li>
+                            <li>BADGER FLEETIO INTEGRATIONS - ERROR HANDLING
+
+                            </li>
+                             <li> - A) BADGER PTU FUSION TO FLEETIO TRIGGER
+                                    </li>     
+                                    <li> - B) BADG FLEETIO VENDOR MASTER DATA SYNC </li>                      
+                        </ul>
+                    </div>
+                    <div class="p-6 rounded-xl bg-surface-container-lowest border border-outline-variant">
+                        <h4 class="font-semibold mb-3">Oracle AI Redesigning Tech Objects Data</h4>
+                        <p class="text-body-sm text-on-surface-variant mb-4">Open the tracker workbook for the latest Oracle AI agent metrics and operational details.</p>
+                        <a href="https://ceslimited01.sharepoint.com/sites/CESGlobalIT-ProjectManagementOffice/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FCESGlobalIT%2DProjectManagementOffice%2FShared%20Documents%2FAI%20Practice%2FOracle%20AI%2FCursor%20AI&viewid=7115f905%2D34af%2D438b%2Da314%2D90513785dcf9&newTargetListUrl=%2Fsites%2FCESGlobalIT%2DProjectManagementOffice%2FShared%20Documents&viewpath=%2Fsites%2FCESGlobalIT%2DProjectManagementOffice%2FShared%20Documents%2FForms%2FAllItems%2Easpx" target="_blank" rel="noreferrer noopener" class="inline-flex items-center justify-between w-full rounded-xl border border-outline-variant bg-primary/5 px-5 py-4 text-on-surface hover:bg-primary/10 transition">
+                            <span class="font-semibold"> Open Oracle AI Redesigning Tech Objects Data</span>
+                            <span class="material-symbols-outlined" data-icon="open_in_new">open_in_new</span>
+                        </a>
+                    </div>
+                    <div class="p-6 rounded-xl bg-surface-container-lowest border border-outline-variant">
+                        <h4 class="font-semibold mb-3">Why it matters</h4>
+                        <p class="text-body-sm text-on-surface-variant">These objects define the core integration and automation layer for Oracle AI. They improve data flow, reduce manual handoffs, and deliver a more resilient platform architecture.</p>
+                    </div>
+                </div>
+            </div>
+        `;
+        const resourcesPageHTML = `
+            <div class="mb-6 page-entrance">
+                <div class="mb-6">
+                    <div class="flex items-center gap-4">
+                        <span class="material-symbols-outlined text-primary text-[32px]" data-icon="groups">groups</span>
+                        <div>
+                            <h2 class="text-display-lg font-display-lg">Resources</h2>
+                            <p class="text-body-md text-on-surface-variant">AI resource collections for internal and Badger teams.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid gap-6 grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
+                    <article class="group rounded-3xl border border-outline-variant bg-surface-container-lowest p-6 shadow-sm hover:shadow-xl transition-all duration-500">
+                        <div class="flex items-center gap-4">
+                            <div class="relative flex -space-x-3">
+                                <div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center text-sm font-bold">AI</div>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-on-surface">AI Internal Resources</p>
+                                <p class="text-body-sm text-on-surface-variant">Internal knowledge, tools, and process assets for AI delivery.</p>
+                            </div>
+                        </div>
+                    </article>
+                    <a href="https://lucid.app/lucidchart/45cc9811-2a93-437c-9149-81416b1e67ca/edit?invitationId=inv_d5887186-a8d7-4421-9054-ad7f79f87664&page=3KiKyegcl8jG#" target="_blank" rel="noopener noreferrer" class="group block rounded-3xl border border-outline-variant bg-surface-container-lowest p-6 shadow-sm hover:shadow-xl transition-all duration-500">
+                        <div class="flex items-center gap-4">
+                            <div class="relative flex -space-x-3">
+                                <div class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-sm font-bold">BA</div>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-on-surface">Badger AI Resources</p>
+                                <p class="text-body-sm text-on-surface-variant">Badger-specific AI asset references and support information.</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        `;
+
+        const nonOracleTableHTML = `
+            <div class="mb-6 page-entrance">
+                <div class="mb-4">
+                    <h2 class="text-display-lg font-display-lg">Non-Oracle</h2>
+                    <p class="text-body-sm text-on-surface-variant">Key non-Oracle deliveries. Click to view details.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
+                    <a href="non_oracle/niagara.html" class="card-hover card-glow group block rounded-xl p-3 bg-surface-container-lowest border border-outline-variant h-full">
+                        <div class="flex flex-col h-full justify-between">
+                            <div>
+                                <div class="flex items-center gap-1.5 mb-2">
+                                    <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                                    <span class="text-[9px] font-semibold uppercase tracking-[0.1em] text-tertiary">Active</span>
+                                </div>
+                                <h4 class="text-body-lg font-semibold text-on-surface leading-tight">Niagara</h4>
+                                <p class="text-body-sm text-on-surface-variant leading-relaxed mt-2">Voice agent and multi-environment agent migration.</p>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="non_oracle/badger.html" class="card-hover card-glow group block rounded-xl p-3 bg-surface-container-lowest border border-outline-variant h-full">
+                        <div class="flex flex-col h-full justify-between">
+                            <div>
+                                <div class="flex items-center gap-1.5 mb-2">
+                                    <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                                    <span class="text-[9px] font-semibold uppercase tracking-[0.1em] text-tertiary">Active</span>
+                                </div>
+                                <h4 class="text-body-lg font-semibold text-on-surface leading-tight">Badger</h4>
+                                <p class="text-body-sm text-on-surface-variant leading-relaxed mt-2">Search & retrieval agent for SOPs and manuals.</p>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="non_oracle/tremble.html" class="card-hover card-glow group block rounded-xl p-3 bg-surface-container-lowest border border-outline-variant h-full">
+                        <div class="flex flex-col h-full justify-between">
+                            <div>
+                                <div class="flex items-center gap-1.5 mb-2">
+                                    <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                                    <span class="text-[9px] font-semibold uppercase tracking-[0.1em] text-tertiary">Active</span>
+                                </div>
+                                <h4 class="text-body-lg font-semibold text-on-surface leading-tight">Trimble</h4>
+                                <p class="text-body-sm text-on-surface-variant leading-relaxed mt-2">Credit memo & RAG agents for business SOPs.</p>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="#" class="card-hover card-glow group block rounded-xl p-3 bg-surface-container-lowest border border-outline-variant h-full">
+                        <div class="flex flex-col h-full justify-between">
+                            <div>
+                                <h4 class="text-body-lg font-semibold text-on-surface leading-tight">MasterCraft</h4>
+                                <p class="text-body-sm text-on-surface-variant leading-relaxed mt-2">Advanced manufacturing and production optimization delivery.</p>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="#" class="card-hover card-glow group block rounded-xl p-3 bg-surface-container-lowest border border-outline-variant h-full">
+                        <div class="flex flex-col h-full justify-between">
+                            <div>
+                                <h4 class="text-body-lg font-semibold text-on-surface leading-tight">KONE</h4>
+                                <p class="text-body-sm text-on-surface-variant leading-relaxed mt-2">Elevator and smart building service automation solutions.</p>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="#" class="card-hover card-glow group block rounded-xl p-3 bg-surface-container-lowest border border-outline-variant h-full">
+                        <div class="flex flex-col h-full justify-between">
+                            <div>
+                                <h4 class="text-body-lg font-semibold text-on-surface leading-tight">Dunkin Donuts</h4>
+                                <p class="text-body-sm text-on-surface-variant leading-relaxed mt-2">Retail customer experience and operations automation pilot.</p>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="#" class="card-hover card-glow group block rounded-xl p-3 bg-surface-container-lowest border border-outline-variant h-full">
+                        <div class="flex flex-col h-full justify-between">
+                            <div>
+                                <h4 class="text-body-lg font-semibold text-on-surface leading-tight">Jones & Henry Engineering</h4>
+                                <p class="text-body-sm text-on-surface-variant leading-relaxed mt-2">Engineering services and field automation integration.</p>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="#" class="card-hover card-glow group block rounded-xl p-3 bg-surface-container-lowest border border-outline-variant h-full">
+                        <div class="flex flex-col h-full justify-between">
+                            <div>
+                                <h4 class="text-body-lg font-semibold text-on-surface leading-tight">Muxly</h4>
+                                <p class="text-body-sm text-on-surface-variant leading-relaxed mt-2">Next-gen analytics and enterprise workflows for non-Oracle clients.</p>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="#" class="card-hover card-glow group block rounded-xl p-3 bg-surface-container-lowest border border-outline-variant h-full">
+                        <div class="flex flex-col h-full justify-between">
+                            <div>
+                                <h4 class="text-body-lg font-semibold text-on-surface leading-tight">Maverick</h4>
+                                <p class="text-body-sm text-on-surface-variant leading-relaxed mt-2">Strategic digital transformation and customer engagement workstream.</p>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="#" class="card-hover card-glow group block rounded-xl p-3 bg-surface-container-lowest border border-outline-variant h-full">
+                        <div class="flex flex-col h-full justify-between">
+                            <div>
+                                <h4 class="text-body-lg font-semibold text-on-surface leading-tight">Vouri</h4>
+                                <p class="text-body-sm text-on-surface-variant leading-relaxed mt-2">Customer success and data-driven operations optimization.</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="mt-6 grid">
+                    <a href="https://ceslimited01-my.sharepoint.com/:x:/g/personal/venkatasairam_bommidi_cesltd_com/IQAqXh9iW4_NQI1HJGVqSc7MAQIm_hT7YpDLxtno5Kdzdts?e=X3dL68" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-3xl bg-surface px-6 py-4 text-body-lg font-semibold text-on-surface border border-outline-variant shadow-sm hover:shadow-md transition-all duration-200">
+                        View overall data
+                    </a>
+                </div>
+            </div>
+        `;
+
+        const uploadPageHTML = `
+            <div class="mb-6 page-entrance">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-display-lg font-display-lg">Upload Option</h2>
+                        <p class="text-body-sm text-on-surface-variant">Upload files from your computer and review them in the uploads section below.</p>
+                    </div>
+                    <button id="upload-add-btn" class="inline-flex items-center gap-2 rounded-3xl border border-outline-variant bg-surface px-5 py-3 text-body-md font-semibold text-on-surface hover:bg-surface-variant transition">
+                        <span class="material-symbols-outlined text-[20px]">add</span>
+                        Upload files
+                    </button>
+                </div>
+                <div class="rounded-3xl bg-surface-container-lowest border border-outline-variant p-6 mb-6">
+                    <h3 class="font-semibold mb-4">Uploads</h3>
+                    <div id="uploads-list" class="space-y-3">
+                        <p class="text-body-sm text-on-surface-variant">No files uploaded yet.</p>
+                    </div>
+                </div>
+                <input id="upload-file-input" type="file" multiple class="hidden" />
+            </div>
+        `;
+
+        const navDashboard = document.getElementById('nav-dashboard');
+        if(navDashboard){
+            navDashboard.addEventListener('click', function(e){
+                e.preventDefault();
+                main.innerHTML = originalMainHTML;
+                window.scrollTo({top:0, behavior:'smooth'});
+            });
+        }
+
+        const navOracleAI = document.getElementById('nav-oracle-ai');
+        if(navOracleAI){
+            navOracleAI.addEventListener('click', function(e){
+                e.preventDefault();
+                main.innerHTML = oracleAITableHTML;
+                // attach click handler to the Badger card after content is injected
+                setTimeout(()=>{
+                    const badgerCard = document.getElementById('badger-ipr-card');
+                    if(badgerCard){
+                        badgerCard.addEventListener('click', function(ev){
+                            ev.preventDefault();
+                            main.innerHTML = badgerDetailHTML;
+                            // Back button in detail view
+                            setTimeout(()=>{
+                                const backBtn = document.getElementById('badger-back-btn');
+                                if(backBtn){
+                                    backBtn.addEventListener('click', function(be){
+                                        be.preventDefault();
+                                        main.innerHTML = oracleAITableHTML;
+                                        window.scrollTo({top:0, behavior:'smooth'});
+                                    });
+                                }
+                            },50);
+                        });
+                    }
+                    const oracleRedesignCard = document.getElementById('oracle-redesign-card');
+                    if(oracleRedesignCard){
+                        oracleRedesignCard.addEventListener('click', function(ev){
+                            ev.preventDefault();
+                            main.innerHTML = oracleRedesignDetailHTML;
+                            setTimeout(()=>{
+                                const backBtn = document.getElementById('oracle-redesign-back-btn');
+                                if(backBtn){
+                                    backBtn.addEventListener('click', function(be){
+                                        be.preventDefault();
+                                        main.innerHTML = oracleAITableHTML;
+                                        window.scrollTo({top:0, behavior:'smooth'});
+                                    });
+                                }
+                            },50);
+                        });
+                    }
+                },50);
+                window.scrollTo({top:0, behavior:'smooth'});
+            });
+        }
+
+        const navNonOracle = document.getElementById('nav-non-oracle');
+        if(navNonOracle){
+            navNonOracle.addEventListener('click', function(e){
+                e.preventDefault();
+                main.innerHTML = nonOracleTableHTML;
+                window.scrollTo({top:0, behavior:'smooth'});
+            });
+        }
+
+        const navResources = document.getElementById('nav-resources');
+        if(navResources){
+            navResources.addEventListener('click', function(e){
+                e.preventDefault();
+                main.innerHTML = resourcesPageHTML;
+                window.scrollTo({top:0, behavior:'smooth'});
+            });
+        }
+
+        const navUploads = document.getElementById('nav-uploads');
+        if(navUploads){
+            navUploads.addEventListener('click', function(e){
+                e.preventDefault();
+                main.innerHTML = uploadPageHTML;
+                setTimeout(()=>{
+                    renderUploadList();
+                    attachUploadHandlers();
+                },50);
+                window.scrollTo({top:0, behavior:'smooth'});
+            });
+        }
+
+        const navInternal = document.getElementById('nav-internal-pocs');
+        if(navInternal){
+            navInternal.addEventListener('click', function(e){
+                e.preventDefault();
+                main.innerHTML = internalPOCTableHTML;
+                window.scrollTo({top:0, behavior:'smooth'});
+            });
+        }
+
+
+    })();
+</script>
+<script>
+    (function(){
+        const navLinks = document.querySelectorAll('aside nav a');
+        if(!navLinks || navLinks.length===0) return;
+
+        function clearActive(){
+            navLinks.forEach(a=>{
+                a.classList.remove('text-primary','bg-secondary-container','rounded-full','scale-[0.98]');
+            });
+        }
+
+        navLinks.forEach(a=>{
+            a.addEventListener('click', function(e){
+                // keep single-active visual state
+                clearActive();
+                a.classList.add('text-primary','bg-secondary-container','rounded-full','scale-[0.98]');
+            });
+        });
+
+        // ensure one active on load (prefer existing, else first)
+        const alreadyActive = Array.from(navLinks).find(a=>a.classList.contains('text-primary'));
+        if(!alreadyActive) navLinks[0].classList.add('text-primary','bg-secondary-container','rounded-full','scale-[0.98]');
+    })();
+</script>
+</body></html>
